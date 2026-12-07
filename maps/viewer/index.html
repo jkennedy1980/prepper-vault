@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline Map</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <script src="vendor/maplibre-gl.js"></script>
+  <script src="vendor/pmtiles.js"></script>
+  <script src="vendor/basemaps.js"></script>
+  <style>
+    html, body, #map { margin: 0; height: 100%; }
+    body { font: 13px/1.4 system-ui, sans-serif; }
+    .panel {
+      position: absolute; top: 10px; left: 10px; z-index: 1;
+      background: rgba(255,255,255,.92); color: #111; padding: 8px 10px;
+      border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.25);
+      display: flex; gap: 8px; align-items: center; flex-wrap: wrap; max-width: calc(100% - 80px);
+    }
+    .panel select, .panel button { font: inherit; }
+    #coords { font-family: ui-monospace, Menlo, monospace; white-space: nowrap; }
+    #msg {
+      position: absolute; inset: 0; display: none; place-items: center; z-index: 2;
+      background: #f4f1ea; color: #333; text-align: center; padding: 2rem;
+    }
+    #msg code { background: #e6e1d6; padding: 2px 5px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div class="panel">
+    <select id="file" title="Tile file"></select>
+    <select id="flavor" title="Map style">
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+      <option value="white">White</option>
+      <option value="grayscale">Grayscale</option>
+      <option value="black">Black</option>
+    </select>
+    <span id="coords" title="Click the map to pin a point; click here to copy">-</span>
+  </div>
+  <div id="msg"></div>
+
+<script>
+(() => {
+  const msg = (html) => { const el = document.getElementById("msg"); el.innerHTML = html; el.style.display = "grid"; };
+
+  if (!window.maplibregl || !window.pmtiles || !window.basemaps) {
+    msg("<div><h2>Viewer files missing</h2><p>While online, run <code>scripts/fetch-viewer-assets.sh</code>.</p></div>");
+    return;
+  }
+
+  const params = new URLSearchParams(location.search);
+  // Plain string concat (not new URL()) so {fontstack}/{range} placeholders aren't percent-encoded.
+  const base = location.origin + location.pathname.replace(/[^/]*$/, "");
+  const abs = (p) => p.startsWith("/") ? location.origin + p : base + p;
+  // Tiles live in maps/data/tiles, next to maps/viewer. Relative, so it works whether the
+  // viewer is served at / (serve.py) or at /maps/viewer/ (any file server rooted at the drive).
+  const tileUrl = (file) => new URL(`../data/tiles/${file}`, location.href).href;
+  const protocol = new pmtiles.Protocol();
+  maplibregl.addProtocol("pmtiles", protocol.tile);
+
+  const fileSel = document.getElementById("file");
+  const flavorSel = document.getElementById("flavor");
+  const coordsEl = document.getElementById("coords");
+  flavorSel.value = params.get("flavor") || localStorage.getItem("flavor") || "light";
+
+  function styleFor(file, flavor) {
+    return {
+      version: 8,
+      glyphs: abs("vendor/fonts/{fontstack}/{range}.pbf"),
+      sprite: abs(`vendor/sprites/v4/${flavor}`),
+      sources: {
+        protomaps: {
+          type: "vector",
+          url: "pmtiles://" + tileUrl(file),
+          attribution: '© <a href="https://openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://protomaps.com">Protomaps</a>'
+        }
+      },
+      layers: basemaps.layers("protomaps", basemaps.namedFlavor(flavor), { lang: "en" })
+    };
+  }
+
+  async function listFiles() {
+    // Probe the default file, plus any names passed as ?file=a.pmtiles,b.pmtiles
+    const names = (params.get("file") || "us.pmtiles").split(",");
+    const ok = [];
+    for (const n of names) {
+      const r = await fetch(tileUrl(n), { method: "HEAD" }).catch(() => null);
+      if (r && r.ok) ok.push(n);
+    }
+    return ok;
+  }
+
+  listFiles().then((files) => {
+    if (!files.length) {
+      msg("<div><h2>No map tiles found</h2><p>Expected <code>data/tiles/us.pmtiles</code>.<br>" +
+          "Run <code>scripts/extract-us-pmtiles.sh</code>, or start the server with <code>--data /path/to/maps-data</code>.</p></div>");
+      return;
+    }
+    files.forEach((f) => fileSel.add(new Option(f, f)));
+    if (files.length < 2) fileSel.style.display = "none";
+
+    const saved = JSON.parse(localStorage.getItem("view") || "null");
+    const map = new maplibregl.Map({
+      container: "map",
+      style: styleFor(files[0], flavorSel.value),
+      center: saved?.center || [-98.5, 39.5],
+      zoom: saved?.zoom ?? 3.5,
+      hash: true,
+      attributionControl: { compact: true }
+    });
+    window.map = map; // handy from the browser console
+    map.on("error", (e) => console.error("map error:", e.error?.message || e));
+
+    map.addControl(new maplibregl.NavigationControl(), "top-right");
+    map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: true }), "top-right");
+    map.addControl(new maplibregl.ScaleControl({ unit: "imperial" }), "bottom-left");
+    map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
+
+    const fmt = (ll) => `${ll.lat.toFixed(5)}, ${ll.lng.toFixed(5)}`;
+    let pinned = null;
+    const marker = new maplibregl.Marker({ color: "#c0392b" });
+
+    map.on("mousemove", (e) => { if (!pinned) coordsEl.textContent = fmt(e.lngLat) + `  z${map.getZoom().toFixed(1)}`; });
+    map.on("click", (e) => {
+      pinned = e.lngLat;
+      marker.setLngLat(pinned).addTo(map);
+      coordsEl.textContent = "📍 " + fmt(pinned);
+    });
+    coordsEl.addEventListener("click", () => {
+      if (pinned) navigator.clipboard?.writeText(fmt(pinned));
+    });
+    map.on("moveend", () => localStorage.setItem("view", JSON.stringify({ center: map.getCenter().toArray(), zoom: map.getZoom() })));
+
+    const restyle = () => {
+      localStorage.setItem("flavor", flavorSel.value);
+      map.setStyle(styleFor(fileSel.value, flavorSel.value));
+    };
+    flavorSel.addEventListener("change", restyle);
+    fileSel.addEventListener("change", restyle);
+  });
+})();
+</script>
+</body>
+</html>

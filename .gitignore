@@ -1,0 +1,21 @@
+# Large data: lives on the drive, never in git.
+torrents/trex/*
+!torrents/trex/scripts/
+!torrents/trex/README.md
+!torrents/trex/*.torrent
+wikipedia/*
+!wikipedia/scripts/
+!wikipedia/README.md
+kiwix/
+maps/data/
+
+# Downloaded third-party apps (re-create with tools/download-apps.sh).
+tools/downloads/
+tools/apps/
+maps/viewer/vendor/
+
+.DS_Store
+*.part
+.partial/
+.venv/
+/tools/__pycache__

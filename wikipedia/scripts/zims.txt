@@ -1,0 +1,62 @@
+# Offline libraries (.zim files) for Kiwix, and which preset each one belongs to.
+#
+#   python3 wikipedia/scripts/download_zims.py --dry-run              # sizes for the "family" preset
+#   python3 wikipedia/scripts/download_zims.py --preset phone
+#
+# Format:  NAME   FLAVOUR   PRESETS
+#   NAME and FLAVOUR as in the Kiwix catalog (library.kiwix.org). Use "-" when there's no flavour.
+#   Flavours: maxi = with pictures, nopic = no pictures, mini = intro of each article only.
+#   PRESETS: comma list of phone, family, everything. ("everything" includes family.)
+# The newest version is looked up at download time. Sizes in the comments are from 2026-12.
+#
+# Wikipedia files go into wikipedia/, everything else into kiwix/.
+
+# ---- Wikipedia and sister projects -------------------------------------------------------
+wikipedia_en_all                     maxi    family         # 127 GB  every article, with pictures (filter it: filter_wikipedia.py)
+wikipedia_en_top                     maxi    phone          #   7 GB  the ~50,000 most-read articles, with pictures
+wikipedia_en_medicine                maxi    phone,family   # 1.9 GB  medical articles, with pictures
+wikibooks_en_all                     maxi    family         # 4.7 GB  textbooks, incl. Cookbook, First Aid, gardening, repair
+wikivoyage_en_all                    maxi    family         # 1.1 GB  travel guide: regions, towns, getting around
+wiktionary_en_all                    nopic   everything     #  15 GB  dictionary
+
+# ---- Health ------------------------------------------------------------------------------
+mdwiki_en_all                        maxi    phone,family   # 2.3 GB  medical encyclopedia (WikiProject Medicine)
+medcoe.army.mil_en_borden            -       family         # 6.1 GB  Borden Institute military medicine textbooks (incl. Emergency War Surgery)
+nhs.uk_en_medicines                  -       phone,family   # 0.02 GB NHS medicines A-Z: doses, side effects
+zimgit-medicine_en                   -       phone,family   # 0.07 GB medical library (Where There Is No Doctor and similar)
+wikivet.net_en_all                   maxi    family         # 0.06 GB veterinary medicine
+libretexts.org_en_med                -       everything     # 1.2 GB  medicine textbooks
+
+# ---- Practical skills --------------------------------------------------------------------
+zimgit-post-disaster_en              -       phone,family   # 0.6 GB  post-disaster resource library
+zimgit-water_en                      -       phone,family   # 0.02 GB water treatment library
+zimgit-food-preparation_en           -       phone,family   # 0.1 GB  food storage and preparation
+zimgit-knots_en                      -       phone,family   # 0.03 GB knots
+usda-2015_en                         -       phone,family   # 0.02 GB USDA guide to home canning
+appropedia_en_all                    maxi    phone,family   # 0.6 GB  appropriate technology: water, energy, shelter, sanitation
+cd3wdproject.org_en_all              -       family         # 0.6 GB  CD3WD: farming, building, water, energy for low-tech settings
+wikiciv_en_all                       maxi    family         # 0.005 GB rebuilding technology from scratch (small, growing)
+ifixit_en_all                        -       family         # 3.6 GB  repair guides with photos
+gardenology_en_all                   -       family         # 0.1 GB  plant encyclopedia
+
+# ---- Q&A (Stack Exchange) ----------------------------------------------------------------
+diy.stackexchange.com_en_all         -       family         # 2.1 GB  home improvement
+gardening.stackexchange.com_en_all   -       family         # 0.9 GB
+cooking.stackexchange.com_en_all     -       family         # 0.2 GB
+outdoors.stackexchange.com_en_all    -       family         # 0.1 GB
+mechanics.stackexchange.com_en_all   -       family         # 0.3 GB  motor vehicle repair
+woodworking.stackexchange.com_en_all -       family         # 0.1 GB
+ham.stackexchange.com_en_all         -       family         # 0.1 GB  amateur radio
+sustainability.stackexchange.com_en_all -    family         # 0.03 GB
+homebrew.stackexchange.com_en_all    -       family         # 0.04 GB
+pets.stackexchange.com_en_all        -       family         # 0.1 GB
+electronics.stackexchange.com_en_all -       everything     # 4.3 GB
+biology.stackexchange.com_en_all     -       everything     # 0.4 GB
+
+# ---- Books (Project Gutenberg, by Library of Congress subject) ----------------------------
+gutenberg_en_lcc-s                   -       family         # 3.4 GB  agriculture, animal husbandry, hunting, fishing
+gutenberg_en_lcc-r                   -       family         # 1.5 GB  medicine
+gutenberg_en_lcc-t                   -       everything     # 9.6 GB  technology, engineering, crafts, cooking
+
+# ---- Video --------------------------------------------------------------------------------
+lrnselfreliance_en_all               -       everything     # 4.0 GB  Learning Self-Reliance videos

@@ -1,0 +1,64 @@
+# Which Wikipedia articles to leave out of the filtered copy.
+#
+#   python3 wikipedia/scripts/filter_wikipedia.py           # report: counts, sizes, sample titles (nothing written)
+#   python3 wikipedia/scripts/filter_wikipedia.py build     # write the smaller .zim
+#
+# Format:   keep|drop   FIELD   PATTERN
+#   FIELD:   project  a WikiProject that has tagged the article, e.g. "Medicine",
+#                     "Football", "Biography/sports and games work group". It matches if ANY of
+#                     the article's projects match. Most articles carry 2-5 project tags.
+#            title    the article title, e.g. "Thriller (album)"
+#            importance  the importance any project gave the article: Top, High, Mid, Low, NA
+#   PATTERN: a case-insensitive regular expression, searched anywhere in the field.
+#            Use ^...$ to match a whole project name.
+# For each article the FIRST matching rule wins. Articles that match no rule are kept, as are
+# pages with no project tags (the main page, most category pages).
+# The report lists the most common projects among kept and dropped articles, for tuning.
+
+default keep
+
+# ---- 1. Always keep: practical and scientific subjects ----------------------------------
+# (A footballer is never tagged Medicine or Agriculture, so these protect useful articles
+# that also carry a dropped tag, like a physician who played college football.)
+keep project  ^(Medicine|Pharmacology|Anatomy|Physiology|Microbiology|Viruses|Toxicology|Nursing|Dentistry|Veterinary medicine|Nutrition|Emergency medicine)(/|$)
+keep project  ^(Agriculture|Plants|Gardening|Horticulture|Food and drink|Fungi|Forestry|Trees|Soil|Beer|Wine|Cocktails)(/|$)
+keep project  ^(Animals|Birds|Mammals|Fishes|Insects|Arthropods|Amphibians and Reptiles|Dogs|Cats|Equine|Livestock|Poultry|Bees|Tree of Life)(/|$)
+keep project  ^(Physics|Chemistry|Chemicals|Elements|Mathematics|Statistics|Astronomy|Geology|Rocks and minerals|Weather|Meteorology|Climate change|Environment|Ecology|Water|Rivers|Lakes|Volcanoes|Earthquakes)(/|$)
+keep project  ^(Engineering|Electrical engineering|Electronics|Technology|Energy|Tools|Home Living|Architecture|Construction|Metalworking|Woodworking|Textile Arts|Sewing|Knots|Firearms)(/|$)
+keep project  ^(Telecommunications|Amateur radio|Computer science|Cryptography|Maps|Geography|Hiking|Scouting|Outdoors|Camping|Fishing|Hunting|Disaster management|Firefighting|Law Enforcement)(/|$)
+
+# ---- 2. Drop: people known for sports and entertainment ---------------------------------
+drop project  ^Biography/(sports and games work group|WikiProject Musicians|WikiProject Actors and Filmmakers)$
+# The "arts and entertainment" group mixes writers and painters with TV personalities and
+# models. Keep the writers and artists, drop the rest.
+keep project  ^(Novels|Poetry|Literature|Books|Children's literature|Science Fiction|Visual arts|Painting|Sculpture|Photography|Philosophy|Journalism)(/|$)
+drop project  ^Biography/arts and entertainment work group$
+
+# ---- 3. Drop: sports ------------------------------------------------------------------------
+drop project  ^(Football|Association football|American football|College football|Australian rules football|Canadian football|Gaelic games|Rugby union|Rugby league)(/|$)
+drop project  ^(Baseball|Basketball|College Basketball|Ice Hockey|Cricket|Tennis|Golf|Volleyball|Handball|Lacrosse|Softball|Field hockey|Netball)(/|$)
+drop project  ^(Motorsport|Formula One|NASCAR|Motorcycle racing|Rally|Cycling|Horse racing|Athletics|Swimming|Diving|Rowing|Sailing|Triathlon|Gymnastics|Figure Skating|Speed skating|Skiing and Snowboarding|Winter sports)(/|$)
+drop project  ^(Olympics|Paralympics|Commonwealth Games|Professional wrestling|Mixed martial arts|Boxing|Kickboxing|Snooker|Cue sports|Darts|Bowling|Esports|Poker|Sports|College Sports|Women's sport|Multi-sport events)(/|$)
+
+# ---- 4. Drop: entertainment and pop culture --------------------------------------------------
+drop project  ^(Film|Television|Animation|Anime and manga|Comics|Webcomics|Fictional characters|Soap Operas|Reality television|Television Stations|Radio Stations|Doctor Who|Star Wars|Star Trek|The Simpsons|Disney|Pokémon|Toys|Celebrities|Beauty Pageants|Eurovision|Video games|Professional wrestling|Magic: The Gathering|Tabletop games|YouTube|Internet culture)(/|$)
+drop project  ^(Albums|Songs|Pop music|Rock music|Hip.?hop|Heavy metal|Metal|Alternative music|Punk music|Country Music|R&B and Soul Music|Electronic music|Jazz|Musicians|Musical Theatre|K-pop|Christian music|Dance|Women in Music|Theatre|Fashion|Comedy)(/|$)
+
+# ---- 5. Drop by title: albums, songs, films, episodes, sports seasons ------------------------
+drop title    \((\d{4} )?(album|EP|song|single|soundtrack|mixtape|film|TV series|miniseries|web series|TV program|video game|musical|band|rapper|singer|actor|actress|footballer|soccer|cricketer|wrestler|American football|basketball|baseball|ice hockey|racing driver)\)
+drop title    ^List of .*(episodes|characters|awards and nominations|accolades|songs|albums|singles|films|television|players|footballers|matches|records|concert tours|video games)
+drop title    ^(\d{4}|\d{4}[–-]\d{2,4}) .*(season|league|cup|championships?|grand prix|open|bowl|series|draft|tournament|world tour|tour\b|olympics|games|playoffs|finals?|rally)
+
+# ---- 6. Keep anything a project rates Top or High importance ----------------------------
+# (e.g. World War II, Abraham Lincoln), so the drops below only take the long tail.
+keep importance  ^(Top|High)$
+
+# ---- 7. Drop: politics, military history, institutions -------------------------------------
+drop project  ^Elections and Referendums(/|$)
+drop project  ^Military history(/|$)
+drop project  ^Biography/politics and government work group$
+drop project  ^(Politics|Politics of .*|International relations)(/|$)
+drop project  ^Biography/WikiProject Royalty and Nobility$
+drop project  ^(Schools|Higher education|Universities)(/|$)
+drop project  ^(Companies|Business)(/|$)
+drop project  ^(Ships|Trains|National Register of Historic Places)(/|$)

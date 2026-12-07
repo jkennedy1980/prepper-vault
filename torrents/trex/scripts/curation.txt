@@ -1,0 +1,65 @@
+# Which T.Rex vault manuals to keep in the Readable folder.
+# Goal: keeping a family alive and well; not running an army.
+#
+# Used by:  python3 torrents/trex/scripts/curate.py         (report: shows what would be kept or dropped)
+#           python3 torrents/trex/scripts/curate.py apply   (deletes dropped files from the Readable folder)
+#           trex_vault.py extract                     (skips dropped files)
+# The original zips are never touched, so anything dropped can be brought back by editing
+# this file and running trex_vault.py extract again.
+#
+# Format:   keep|drop   FIELD   PATTERN
+#   FIELD:   family, group, title, designation, pub_type, branch, status, collection, year,
+#            or text (designation + title)
+#   PATTERN: a case-insensitive regular expression, searched anywhere in the field
+# For each manual the FIRST matching rule wins. "default keep|drop" sets what happens when
+# no rule matches.
+
+default drop
+
+# ---- 1. Whole families you don't want -----------------------------------------------------
+drop family   ^Declassified
+drop family   ^Histories
+drop family   ^Standards
+
+# ---- Always keep these, even if a rule below would drop them --------------------------------
+keep text     \bsurvival\b|first aid|\bmaps?\b.*reading|land navigation|ranger handbook
+
+# ---- 2. Military-only hardware and organizations (dropped even if a keep word matches) ----
+drop text     howitzer|artillery|\bcannon\b|mortar|\btanks?\b|\barmou?red\b|mechanized|cavalry
+drop text     aircraft|aviat|\bair (navigation|reconnaissance|observ)|flying|\brotor|a(e)?rial observ|helicopter|rotary.wing|airfield|heliport|airdrop|parachut|airborne|air assault|\baircrew
+drop text     missile|rocket|radar|sonar|torpedo|submarine|\bships?\b|turret|naval gunfire|warship|seacoast|coast artillery
+drop text     \bdivision\b|(?<!marine )(?<!air )\bcorps\b(?! of engineers)|brigade|battalion|regiment|\btheater\b|headquarters|\bstaff\b|joint task force|command post
+drop text     cyber|electronic warfare|psychological op|information op|deception|public affairs|civil affairs|chaplain|religious|legal|personnel actions
+drop text     teletype|cryptograph|satellite|\bswitchboard|\bdigital\b|\bnetwork
+drop text     bridge|river crossing|\bport\b|amphibious|landing craft|railway|railroad|locomotive|\brail\b|pipeline
+drop text     ammunition handling|munitions support|nuclear weapons|special weapons|\bTOP\b|test operations
+drop text     \bfilms?\b|filmstrip|list of publications|\bindex\b|dictionary of
+drop text     \bband\b|field music|\bmusic
+
+# ---- 3. Whole groups worth keeping ---------------------------------------------------------
+keep group    ^Fieldcraft & Survival$
+keep group    ^Medical & TCCC$
+keep group    ^CBRN$
+
+# ---- 4. Useful subjects anywhere in the vault ----------------------------------------------
+# Survival and outdoors
+keep text     surviv|evasion|escape|cold.(weather|region)|arctic|winter|northern operations|desert|jungle|tropic|mountain
+keep text     shelter|bivouac|camouflage|concealment|\btracking|\bknots?\b|rope|rigging|lashing|climb
+# Navigation and maps
+keep text     map reading|land navigation|navigation|compass|orienteering|topograph|terrain analysis|celestial
+# Health
+keep text     first aid|\bmedic|nurs|surg|wound|trauma|casualt|dental|veterinar|hygiene|sanitation|preventive medicine
+keep text     disease|epidemi|nutrition|physical (fitness|readiness|training)|combat stress|stress control|\bheat\b|injur
+# Water, food and supply
+keep text     \bwater\b|purif|\bwells?\b|well.drilling|\bfoods?\b|field feeding|\brations?\b|\bcook|bak(er|ing)|subsistence|\bmeat|dairy|refrigerat|edible|\bplants?\b|garden|farm|agricultur|livestock
+keep text     \bfuel|preserv|pack animal|\banimals?\b|horse|mule|farri|horseshoe
+# Building and fixing things
+keep text     carpentr|construction|masonry|concrete|\bbuilding|plumbing|sewage|latrine|electricity|electrical (fundamentals|wiring|installation)|basic electric|wiring|generator|solar
+keep text     welding|metal|machinist|machine shop|blacksmith|forging|sheet metal|hand tools|tool kit|engine|automotive|fundamentals of
+keep text     \bfire (fighting|protection|prevention)|firefight|\bwood|sawmill|lumber|logging|\bpumps?\b|heating
+# Communication
+keep text     radio operator|radio (fundamentals|communication|procedure)|antennas? (and|design|construction|theory|handbook|fundamentals)|propagation|single.sideband|field.expedient|\bmorse|signal (procedure|communication)|tactical radio
+keep text     improvised|expedient|visual signal|signaling|\bwaste\b|garbage|refuse
+# Security and defending a home
+keep text     patrol|\brifle(man|s)?\b|pistol|shotgun|marksman|sniper|combatives|hand.to.hand|self.defense|sentry|guard|physical security|defense of (a )?(position|perimeter)
+keep text     ranger handbook|infantry rifle (platoon|squad)|squad|fire team|\bobserv|\bscout|reconnaissance|first responder|disaster|emergency|civil defense|riot
