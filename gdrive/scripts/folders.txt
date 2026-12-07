@@ -1,0 +1,20 @@
+# Google Drive folders to back up to the prepper drive (encrypted).
+#
+# One folder per line, as its path in "My Drive", exactly as Google Drive shows it.
+# Everything inside each folder is included. Google Docs, Sheets and Slides are saved as PDF.
+# To see your folders:   python3 gdrive/scripts/sync_gdrive.py list
+#                        python3 gdrive/scripts/sync_gdrive.py list "Family"
+#
+# Something shared with you rather than owned by you: in Google Drive, right-click it →
+# Organize → Add shortcut → My Drive, then list the shortcut's path here.
+#
+# Ideas: IDs and passports (scans), birth/marriage certificates, insurance policies, medical
+# records and prescriptions, vaccination records, wills and power of attorney, property deeds,
+# vehicle titles, tax returns, bank and account lists, emergency contacts, family photos.
+#
+# This list is copied to the drive unencrypted, so use folder names you don't mind being seen.
+#
+# Examples (remove the # to use):
+# Important Documents
+# Family/Medical
+# Finance/Insurance

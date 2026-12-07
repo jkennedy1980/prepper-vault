@@ -1,12 +1,14 @@
 # Shared settings, sourced by the scripts in ./scripts.
 #
 # MAPS_DATA is where the big files go (raw OSM data + map tiles).
-# Point it at your external drive, e.g.:
-#   export MAPS_DATA=/Volumes/PrepperDrive/maps-data
-# Default: ./data next to this file (fine if this whole folder lives on the drive).
+# Default: maps/data on the prepper drive named in ../drive.conf (stops if it isn't plugged in).
+# PREPPER_DRIVE=local uses ./data next to this file; or set MAPS_DATA to any folder.
 
 MAPS_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-MAPS_DATA="${MAPS_DATA:-$MAPS_ROOT/data}"
+if [[ -z "${MAPS_DATA:-}" ]]; then
+  source "$MAPS_ROOT/../tools/drive.sh"
+  MAPS_DATA="$PREPPER_ROOT/maps/data"
+fi
 
 # Print free space (GB) on the volume holding $1.
 free_gb() {

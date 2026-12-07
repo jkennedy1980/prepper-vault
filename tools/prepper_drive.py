@@ -56,8 +56,3 @@ def root():
                  f"  PREPPER_DRIVE=local {' '.join(sys.argv)}")
     return drive
 
-
-def describe(path):
-    """'on the drive' / 'on this Mac' for messages."""
-    r = root()
-    return "on the drive" if r != VAULT and Path(path).resolve().is_relative_to(r) else "in this folder"

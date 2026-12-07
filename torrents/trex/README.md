@@ -6,8 +6,8 @@ trimmed-down readable copy, and the scripts that make one from the other.
 
 | What | Size | What it is |
 |---|---|---|
-| **`T.Rex Arms Field Manual Vault - Readable/`** | 11 GB | **Start here.** 994 manuals as plain PDF and Markdown files that open on any device. `CATALOG.md` lists them all with links |
-| `T.Rex Arms Field Manual Vault/` | 101 GB | The original torrent download: 155 zips (PDF, EPUB, Markdown) with `.par2` repair files, `index.csv` and `SHA256SUMS`. Never modified |
+| **`T.Rex Arms Field Manual Vault - Readable/`** | 11 GB | **On the drive. Start here.** 994 manuals as plain PDF and Markdown files that open on any device. `CATALOG.md` lists them all with links |
+| `T.Rex Arms Field Manual Vault/` | 101 GB | (Mac only) The original torrent download: 155 zips (PDF, EPUB, Markdown) with `.par2` repair files, `index.csv` and `SHA256SUMS`. Never modified |
 | `FieldManualVault_2026-11.torrent` | 0.6 MB | The torrent that downloads the archive |
 | `scripts/trex_vault.py` | | Download → check and repair → extract into the Readable folder |
 | `scripts/curate.py`, `scripts/curation.txt` | | Decide which manuals to keep, and remove the rest from the Readable folder |
@@ -77,7 +77,8 @@ python3 torrents/trex/scripts/trex_vault.py     # download → verify/repair →
 4. Run `curate.py` to check that the rules still fit. New families or groups may need rules.
 
 Useful options:
-- `--out "/Volumes/Drive/..."` extracts straight onto another drive.
+- The Readable folder is written to the drive named in `../../drive.conf`. `--out <folder>` puts it
+  somewhere else, and `PREPPER_DRIVE=local` puts it here next to the archive.
 - `--only Medical` works on the matching zips only.
 - `--verify-existing` re-hashes files that were already extracted.
 

@@ -1,6 +1,6 @@
 # Wikipedia (filtered)
 
-This folder holds an offline copy of English Wikipedia with pictures. Sports, celebrities, film, TV,
+On the drive, this folder holds an offline copy of English Wikipedia with pictures. Sports, celebrities, film, TV,
 music, video games, politics, military history, schools, companies, royalty, ships, trains and
 historic-building listings have been taken out.
 
@@ -10,8 +10,8 @@ historic-building listings have been taken out.
 | `CONTENTS.txt` | SHA-256 of each `.zim`. To check the files: `cd wikipedia && shasum -a 256 -c CONTENTS.txt` |
 | `FILTER-REPORT.txt` | Counts and sizes from the last filter run, and the most common topics among kept and dropped pages |
 | `FILTER-DROPPED.txt` | Every dropped title, and the line in the rules file that dropped it |
-| `scripts/` | The downloader, the filter, and their settings (see below) |
-| `.venv/` | Python environment for the filter. It's created automatically, and it's safe to delete |
+| `scripts/` | The downloader, the filter, and their settings (see below). Kept on the Mac and copied to the drive by `tools/sync-to-drive.py copy` |
+| `.venv/` | (Mac only) Python environment for the filter. It's created automatically, and it's safe to delete |
 
 Current copy: `wikipedia_en_all_filtered_2026-08.zim`, 77.1 GB, made 2026-12-05 from Kiwix's
 `wikipedia_en_all_maxi_2026-08.zim` (127.4 GB). It has 6.9 M pages; about 4 M pages and
@@ -26,7 +26,10 @@ most of it unattended. Run every command from the `prepper-vault` folder.
 
 ### Before you start
 
-- **Free space: about 220 GB.** That covers the full download (about 127 GB), the new filtered copy
+- **The drive plugged in.** The scripts read and write `wikipedia/` on the drive named in
+  `drive.conf`, and stop if it isn't there. To work on the Mac instead, put `PREPPER_DRIVE=local`
+  in front of each command.
+- **Free space on the drive: about 220 GB.** That covers the full download (about 127 GB), the new filtered copy
   (about 80 GB) and temporary space for the search index. The old filtered copy stays until the end.
 - **Power:** keep the Mac plugged in, with the lid open. `caffeinate` stops idle sleep, but it can't
   stop sleep on battery or with the lid closed. A sleeping Mac pauses the job, and last time that
@@ -85,7 +88,7 @@ caffeinate -i python3 wikipedia/scripts/filter_wikipedia.py build 2>&1 | tee wik
 3. Delete the full download (`wikipedia_en_all_maxi_<date>.zim`) and the **old** filtered copy. Once a
    filtered copy of a version exists, the downloader treats that version as downloaded and won't
    fetch it again.
-4. Copy the new file to the drive and phone if you keep copies there, and delete the old one there.
+4. If you keep a copy on a phone, copy the new file there and delete the old one.
 
 ---
 

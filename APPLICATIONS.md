@@ -57,6 +57,7 @@ All are free. Versions are pinned in `tools/download-apps.sh`.
 | **kiwix-serve** 3.8.x | Serves Wikipedia `.zim` files to any browser | Mac, Windows, Linux, Pi | kiwix.org |
 | **Kiwix** (desktop / Android) | Reads `.zim` files directly, without a server | Mac, Windows, Linux, Android | kiwix.org |
 | **par2** (par2cmdline 2.0.0) | Verifies and **repairs** damaged files using `.par2` recovery files | Mac, Windows, Linux, Pi | github.com/Parchive/par2cmdline |
+| **rclone** (current) | Opens the encrypted Google Drive backup (`gdrive/open-documents`), and makes the backup on the Mac | Mac, Windows, Linux, Pi | rclone.org |
 | **MultiPar** 1.3.3.6 | Point-and-click PAR2 verify/repair for Windows | Windows | github.com/Yutaka-Sawada/MultiPar |
 | **SumatraPDF** 3.6.1 | Small PDF + EPUB reader that runs without installing | Windows | sumatrapdfreader.org |
 | **KOReader** 2026.07.1 | PDF + EPUB reader | Linux, Pi, Android | koreader.rocks |

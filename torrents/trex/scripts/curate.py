@@ -5,7 +5,10 @@ The rules live in curation.txt next to this script. Edit them, then:
 
   python3 torrents/trex/scripts/curate.py              # report: what would be kept/dropped, and sizes
   python3 torrents/trex/scripts/curate.py apply        # delete the dropped files from the Readable folder
-  python3 torrents/trex/scripts/curate.py --out "/Volumes/Drive/manuals/T.Rex Arms Field Manual Vault - Readable" apply
+  python3 torrents/trex/scripts/curate.py --out "<other Readable folder>" apply
+
+The Readable folder is the one on the prepper drive named in drive.conf (PREPPER_DRIVE=local:
+the one next to this script).
 
 The report also writes two lists into the Readable folder:
   CURATION-KEPT.txt and CURATION-DROPPED.txt   (one line per manual, grouped by folder)
@@ -29,6 +32,12 @@ RULES = HERE / "curation.txt"
 FIELDS = {"family", "group", "title", "designation", "pub_type", "branch", "status",
           "collection", "year", "text"}
 FORMAT_COLS = (("PDF", "pdf_path"), ("MD", "md_path"), ("EPUB", "epub_path"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+import prepper_drive  # noqa: E402  (where the Readable folder goes: the drive in drive.conf)
+
+
+def readable_default():
+    return prepper_drive.root() / "torrents" / "trex" / f"{VAULT_NAME} - Readable"
 
 
 # --------------------------------------------------------------------------- rules
@@ -98,10 +107,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", nargs="?", default="report", choices=["report", "apply"])
     ap.add_argument("--vault", type=Path, default=MANUALS / VAULT_NAME)
-    ap.add_argument("--out", type=Path, default=MANUALS / f"{VAULT_NAME} - Readable",
-                    help="the Readable folder to trim")
+    ap.add_argument("--out", type=Path, help="the Readable folder to trim (default: on the drive in drive.conf)")
     ap.add_argument("--rules", type=Path, default=RULES)
     args = ap.parse_args()
+    args.out = args.out or readable_default()
 
     index_csv = args.vault / "index.csv"
     if not index_csv.exists():

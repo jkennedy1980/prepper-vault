@@ -7,7 +7,7 @@
 #   ./download-apps.sh --only mac-arm64,android
 #   ./download-apps.sh --list                  # show what would be downloaded
 #
-# Layout it produces:
+# Layout it produces, on the prepper drive named in ../drive.conf (PREPPER_DRIVE=local: here):
 #   tools/downloads/           original files exactly as published + SHA256SUMS
 #   tools/apps/<platform>/     ready-to-run programs and installers
 #
@@ -16,8 +16,10 @@
 set -euo pipefail
 
 TOOLS="$(cd "$(dirname "$0")" && pwd)"
-DL="$TOOLS/downloads"
-APPS="$TOOLS/apps"
+source "$TOOLS/drive.sh"
+DL="$PREPPER_ROOT/tools/downloads"
+APPS="$PREPPER_ROOT/tools/apps"
+echo "Saving to $PREPPER_ROOT/tools"
 ONLY=""
 LIST=0
 
@@ -69,6 +71,13 @@ mac-intel   | bin:pmtiles     | '$GH'/protomaps/go-pmtiles/releases/download/v1.
 linux-x64   | bin:pmtiles     | '$GH'/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Linux_x86_64.tar.gz
 linux-arm64 | bin:pmtiles     | '$GH'/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Linux_arm64.tar.gz
 windows-x64 | bin:pmtiles.exe | '$GH'/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Windows_x86_64.zip
+
+# --- rclone: syncs Google Drive, and opens the encrypted documents backup (gdrive/) ---
+mac-arm64   | bin:rclone     | https://downloads.rclone.org/rclone-current-osx-arm64.zip
+mac-intel   | bin:rclone     | https://downloads.rclone.org/rclone-current-osx-amd64.zip
+linux-x64   | bin:rclone     | https://downloads.rclone.org/rclone-current-linux-amd64.zip
+linux-arm64 | bin:rclone     | https://downloads.rclone.org/rclone-current-linux-arm64.zip
+windows-x64 | bin:rclone.exe | https://downloads.rclone.org/rclone-current-windows-amd64.zip
 
 # --- PDF / EPUB readers (Mac and phones read PDF built in) ---
 windows-x64 | unzip:SumatraPDF | https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64.zip

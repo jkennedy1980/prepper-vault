@@ -6,7 +6,7 @@ no internet. Built on OpenStreetMap data, Protomaps vector tiles, and MapLibre.
 ```
 maps/
 ├── serve.py                  # local web server (Python stdlib, no installs)
-├── config.sh                 # MAPS_DATA location + helpers
+├── config.sh                 # MAPS_DATA location (default: maps/data on the drive in ../drive.conf)
 ├── viewer/
 │   ├── index.html            # the map page
 │   └── vendor/               # MapLibre, pmtiles.js, styles, fonts, sprites (~15 MB)
@@ -15,7 +15,7 @@ maps/
 │   ├── extract-us-pmtiles.sh    # download US map tiles (~20 GB)
 │   ├── download-osm.sh          # optional raw OSM archive (~12 GB)
 │   └── us-region.geojson        # lower 48 + AK + HI + PR/USVI
-└── data/                     # default MAPS_DATA (big files go here)
+└── data/                     # on the drive: the big files
     ├── tiles/us.pmtiles
     └── raw/us-YYMMDD.osm.pbf
 ```
@@ -24,7 +24,8 @@ maps/
 
 ```bash
 brew install pmtiles                                  # one-time
-export MAPS_DATA=/Volumes/YourDrive/maps-data         # put big files on the external drive
+# Big files go to maps/data on the prepper drive named in ../drive.conf.
+# PREPPER_DRIVE=local keeps them in ./data here; MAPS_DATA=/some/folder overrides both.
 
 ./scripts/fetch-viewer-assets.sh                      # ~15 MB, already done once
 ./scripts/extract-us-pmtiles.sh --dry-run             # show size without downloading

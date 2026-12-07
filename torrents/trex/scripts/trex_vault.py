@@ -17,7 +17,11 @@ Usage (from the prepper-vault folder):
   python3 torrents/trex/scripts/trex_vault.py extract --no-curate     # ignore curation.txt, extract all
   python3 torrents/trex/scripts/trex_vault.py verify --only "Doctrine"
   python3 torrents/trex/scripts/trex_vault.py download --recheck   # re-hash everything via torrent
-  python3 torrents/trex/scripts/trex_vault.py all --out "/Volumes/Drive/manuals/T.Rex Arms Field Manual Vault - Readable"
+  python3 torrents/trex/scripts/trex_vault.py extract --out ~/Desktop/manuals   # somewhere else
+
+The archive (zips) stays in torrents/trex/ next to this script. The Readable folder goes to the
+prepper drive named in drive.conf (it stops if the drive isn't plugged in; PREPPER_DRIVE=local
+puts it next to the archive instead).
 
 Re-runnable: finished work is skipped. Needs Python 3.8+ (stdlib only). The download step
 needs aria2 (`brew install aria2`). Repair needs par2 (tools/apps/<platform>/par2 or PATH).
@@ -39,6 +43,13 @@ PREPPER = HERE.parent.parent.parent                # prepper-vault/
 MANUALS = HERE.parent                              # prepper-vault/torrents/trex/
 VAULT_NAME = "T.Rex Arms Field Manual Vault"
 TORRENT = MANUALS / "FieldManualVault_2026-11.torrent"
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+import prepper_drive  # noqa: E402  (where the Readable folder goes: the drive in drive.conf)
+
+
+def readable_default():
+    return prepper_drive.root() / "torrents" / "trex" / f"{VAULT_NAME} - Readable"
 MAGNET = (
     "magnet:?xt=urn:btih:89249ed754c03e24ed35eedf82c1204a4b90a7c5"
     "&dn=T.Rex%20Arms%20Field%20Manual%20Vault"
@@ -369,8 +380,9 @@ def main():
     ap.add_argument("step", nargs="?", default="all", choices=["all", "download", "verify", "extract"])
     ap.add_argument("--vault", type=Path, default=MANUALS / VAULT_NAME,
                     help="the downloaded archive folder (default: torrents/trex/T.Rex Arms Field Manual Vault)")
-    ap.add_argument("--out", type=Path, default=MANUALS / f"{VAULT_NAME} - Readable",
-                    help="where to put extracted files (default: torrents/trex/T.Rex Arms Field Manual Vault - Readable)")
+    ap.add_argument("--out", type=Path,
+                    help="where to put extracted files (default: torrents/trex/T.Rex Arms Field Manual Vault - Readable "
+                         "on the drive in drive.conf)")
     ap.add_argument("--formats", default=None, help="comma list of pdf,md,epub (default: pdf,md)")
     ap.add_argument("--only", help="only zips whose path contains this text, e.g. 'Doctrine' or 'Aviation'")
     ap.add_argument("--torrent", type=Path, default=TORRENT)
@@ -390,7 +402,9 @@ def main():
         ap.error(f"unknown format(s): {', '.join(bad)}")
     args.fmt_dirs = [FORMATS[f] for f in fmts]
     args.vault = args.vault.resolve()
-    args.out = args.out.resolve()
+    if args.out is None and args.step in ("all", "extract"):
+        args.out = readable_default()
+    args.out = args.out.resolve() if args.out else None
 
     if args.step in ("all", "download"):
         args.vault.parent.mkdir(parents=True, exist_ok=True)

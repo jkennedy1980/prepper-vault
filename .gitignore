@@ -7,6 +7,8 @@ wikipedia/*
 !wikipedia/scripts/
 !wikipedia/README.md
 kiwix/
+gdrive/encrypted/
+gdrive/LAST-SYNC.txt
 maps/data/
 
 # Downloaded third-party apps (re-create with tools/download-apps.sh).

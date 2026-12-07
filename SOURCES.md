@@ -81,7 +81,7 @@ files instead of downloading again.
 
 | | |
 |---|---|
-| **Stored at** | `wikipedia/` (Wikipedia) and `kiwix/` (everything else) |
+| **Stored at** | `wikipedia/` (Wikipedia) and `kiwix/` (everything else), on the drive named in `drive.conf` |
 | **Source** | Kiwix catalog, https://library.kiwix.org (files from download.kiwix.org and its mirrors) |
 | **What to get** | [`wikipedia/scripts/zims.txt`](wikipedia/scripts/zims.txt): 37 libraries in three presets |
 | **Read with** | Kiwix app, or the start script → `http://localhost:8081/` |
@@ -97,13 +97,15 @@ files instead of downloading again.
 ```bash
 python3 wikipedia/scripts/download_zims.py --dry-run          # list files, sizes, free space
 python3 wikipedia/scripts/download_zims.py                    # download the family preset
-python3 wikipedia/scripts/download_zims.py --preset phone --dest /Volumes/PhoneDrive
+python3 wikipedia/scripts/download_zims.py --preset phone --dest /Volumes/PhoneDrive   # a different drive
 python3 wikipedia/scripts/download_zims.py --only ifixit      # one library
 ```
 
+- **Files go straight to the prepper drive** named in `drive.conf`. The script stops if the drive
+  isn't plugged in; `PREPPER_DRIVE=local` saves into this folder instead.
 - **Each run looks up the newest version.** Re-running updates everything; a new version replaces
   the old one once it has downloaded and verified (`--keep-old` keeps both).
-- **Interrupted downloads resume** from `wikipedia/.partial/` or `kiwix/.partial/`.
+- **Interrupted downloads resume** from `.partial/` in the destination folder.
 - **Every file is checked** against the SHA-256 Kiwix publishes, and the checksums are saved in
   `CONTENTS.txt` in each folder: `cd wikipedia && shasum -a 256 -c CONTENTS.txt`.
 - Uses aria2 if installed (several mirrors at once, `brew install aria2`), otherwise curl.
@@ -149,3 +151,4 @@ python3 wikipedia/scripts/filter_wikipedia.py build     # write wikipedia_en_all
 | US map tiles | Protomaps daily build (https://build.protomaps.com) | `maps/scripts/extract-us-pmtiles.sh` |
 | Raw US OpenStreetMap data | Geofabrik (https://download.geofabrik.de/north-america/us.html) | `maps/scripts/download-osm.sh` |
 | Applications | See [APPLICATIONS.md](APPLICATIONS.md) | `tools/download-apps.sh` |
+| Important documents (encrypted) | Your Google Drive, folders in `gdrive/scripts/folders.txt` | `gdrive/scripts/sync_gdrive.py` (see [gdrive/README.md](gdrive/README.md)) |
