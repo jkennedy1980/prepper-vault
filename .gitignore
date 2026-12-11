@@ -21,3 +21,4 @@ maps/viewer/vendor/
 .partial/
 .venv/
 /tools/__pycache__
+__pycache__

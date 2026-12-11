@@ -79,6 +79,9 @@ linux-x64   | bin:rclone     | https://downloads.rclone.org/rclone-current-linux
 linux-arm64 | bin:rclone     | https://downloads.rclone.org/rclone-current-linux-arm64.zip
 windows-x64 | bin:rclone.exe | https://downloads.rclone.org/rclone-current-windows-amd64.zip
 
+# --- CHIRP (radio programming) is not listed here: its download site blocks scripts.
+#     ham/scripts/update_ham.py copies it from ~/Downloads instead (see ham/README.md).
+
 # --- PDF / EPUB readers (Mac and phones read PDF built in) ---
 windows-x64 | unzip:SumatraPDF | https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64.zip
 linux-x64   | app | '$GH'/koreader/koreader/releases/download/v2026.07.1/koreader-v2026.07.1-x86_64.AppImage

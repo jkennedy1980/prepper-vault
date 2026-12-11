@@ -13,9 +13,9 @@ Windows, Linux, Raspberry Pi and Android.
 | **Linux / Raspberry Pi** | Run `tools/start-mac-linux.command` in a terminal |
 
 Then open a web browser:
-- `http://localhost:8081/`: Wikipedia and the other libraries (search box at the top).
-- `http://localhost:8080/maps/viewer/`: the US map.
-- `http://localhost:8080/`: every file on the drive.
+- `http://localhost:47081/`: Wikipedia and the other libraries (search box at the top).
+- `http://localhost:47080/maps/viewer/`: the US map.
+- `http://localhost:47080/`: every file on the drive.
 
 Phones on the same Wi-Fi or hotspot can use the address the start script prints. Details for
 each kind of device, including iPhone, are in [APPLICATIONS.md](APPLICATIONS.md).
@@ -28,6 +28,7 @@ each kind of device, including iPhone, are in [APPLICATIONS.md](APPLICATIONS.md)
 | `kiwix/` | Other offline libraries: medicine, water, food, repair, Q&A sites, books (`.zim`) |
 | `torrents/trex/T.Rex Arms Field Manual Vault - Readable/` | About 1,000 field manuals as PDF and text. Start with `CATALOG.md`. [README](torrents/trex/README.md) |
 | `gdrive/` | **Encrypted** backup of important documents from Google Drive. Open with `gdrive/open-documents` (asks for the password). [README](gdrive/README.md) |
+| `ham/` | Ham radio: frequency card, radio manuals, CHIRP channel lists and radio backups. Start with `FREQUENCIES.md`. [README](ham/README.md) |
 | `maps/` | Offline map viewer, with the US map in `maps/data/tiles/`. [README](maps/README.md) |
 | `tools/` | Start scripts, and the apps for every platform in `tools/apps/` |
 | [SOURCES.md](SOURCES.md) | Where everything came from and how to get it again |

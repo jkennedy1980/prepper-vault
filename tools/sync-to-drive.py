@@ -23,12 +23,13 @@ migrate  Copies Wikipedia, Kiwix libraries, the T.Rex Readable folder, apps and 
 fetch    Runs the downloaders, which save straight onto the drive: wikipedia/scripts/download_zims.py
          (--preset, default family; full Wikipedia is left out, see wikipedia/README.md),
          maps/scripts/extract-us-pmtiles.sh (only if the drive has no map yet),
-         tools/download-apps.sh, and gdrive/scripts/sync_gdrive.py (encrypted Google Drive
-         backup; once it's set up). Re-run any time to update; finished files are skipped.
+         tools/download-apps.sh, ham/scripts/update_ham.py (manuals, CHIRP files and app), and
+         gdrive/scripts/sync_gdrive.py (encrypted Google Drive backup; once it's set up). Re-run any time to update; finished files are skipped.
 verify   SHA-256 of every .zim (against CONTENTS.txt), every manual (against index.csv) and
          every app download (against SHA256SUMS), plus a check of the map file.
 
-Options: --yes, --preset phone|family|everything, --skip-maps, --skip-kiwix, --skip-apps, --skip-gdrive.
+Options: --yes, --preset phone|family|everything, --skip-maps, --skip-kiwix, --skip-apps,
+         --skip-gdrive, --skip-ham.
 Needs Python 3.8+ (stdlib) and rsync.
 """
 import argparse
@@ -58,10 +59,12 @@ CODE_DIRS = [
     ("wikipedia scripts", "wikipedia/scripts/", []),
     ("T.Rex scripts", "torrents/trex/scripts/", []),
     ("gdrive scripts", "gdrive/scripts/", []),
+    ("ham scripts", "ham/scripts/", []),
 ]
 CODE_FILES = ["README.md", "SOURCES.md", "APPLICATIONS.md", "wikipedia/README.md",
               "torrents/trex/README.md", "torrents/trex/*.torrent",
-              "gdrive/README.md", "gdrive/open-documents.command", "gdrive/open-documents.bat"]
+              "gdrive/README.md", "gdrive/open-documents.command", "gdrive/open-documents.bat",
+              "ham/README.md", "ham/FREQUENCIES.md"]
 
 # Copied once from this Mac, never deleted (the drive is the source from now on).
 DATA = [
@@ -267,6 +270,9 @@ def step_fetch(drive, args):
         log(f"== fetch: Kiwix libraries ({args.preset} preset, full Wikipedia left out) ==")
         ok &= run([sys.executable, VAULT / "wikipedia/scripts/download_zims.py",
                    "--preset", args.preset, "--skip", "wikipedia_en_all"])
+    if not args.skip_ham:
+        log("== fetch: ham radio (manuals, CHIRP files, CHIRP app) ==")
+        ok &= run([sys.executable, VAULT / "ham/scripts/update_ham.py"])
     if not args.skip_gdrive:
         log("== fetch: Google Drive backup (encrypted) ==")
         if gdrive_ready():
@@ -425,6 +431,7 @@ def main():
     ap.add_argument("--skip-kiwix", action="store_true")
     ap.add_argument("--skip-apps", action="store_true")
     ap.add_argument("--skip-gdrive", action="store_true")
+    ap.add_argument("--skip-ham", action="store_true")
     args = ap.parse_args()
     drive = need_drive()
 

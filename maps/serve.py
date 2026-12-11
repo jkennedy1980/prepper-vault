@@ -5,7 +5,7 @@ Serves the viewer at /  and the tile data folder at /data/.
 Supports HTTP Range requests, which PMTiles needs (python -m http.server does not).
 
 Usage:
-  python3 serve.py                          # http://localhost:8080
+  python3 serve.py                          # http://localhost:47080
   python3 serve.py --data /Volumes/Drive/maps-data
   python3 serve.py --lan                    # let phones/laptops on your local network connect
 """
@@ -133,7 +133,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default=os.environ.get("MAPS_DATA", os.path.join(ROOT, "data")),
                     help="folder holding tiles/us.pmtiles (default: $MAPS_DATA or ./data)")
-    ap.add_argument("--port", type=int, default=8080)
+    ap.add_argument("--port", type=int, default=47080)
     ap.add_argument("--lan", action="store_true", help="listen on all interfaces, not just this computer")
     args = ap.parse_args()
 

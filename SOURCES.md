@@ -84,7 +84,7 @@ files instead of downloading again.
 | **Stored at** | `wikipedia/` (Wikipedia) and `kiwix/` (everything else), on the drive named in `drive.conf` |
 | **Source** | Kiwix catalog, https://library.kiwix.org (files from download.kiwix.org and its mirrors) |
 | **What to get** | [`wikipedia/scripts/zims.txt`](wikipedia/scripts/zims.txt): 37 libraries in three presets |
-| **Read with** | Kiwix app, or the start script → `http://localhost:8081/` |
+| **Read with** | Kiwix app, or the start script → `http://localhost:47081/` |
 
 **Presets** (sizes as of 2026-12):
 
@@ -151,4 +151,5 @@ python3 wikipedia/scripts/filter_wikipedia.py build     # write wikipedia_en_all
 | US map tiles | Protomaps daily build (https://build.protomaps.com) | `maps/scripts/extract-us-pmtiles.sh` |
 | Raw US OpenStreetMap data | Geofabrik (https://download.geofabrik.de/north-america/us.html) | `maps/scripts/download-osm.sh` |
 | Applications | See [APPLICATIONS.md](APPLICATIONS.md) | `tools/download-apps.sh` |
+| Ham radio manuals, band chart, license question pool, CHIRP | `ham/scripts/sources.txt`; CHIRP from chirpmyradio.com | `ham/scripts/update_ham.py` (see [ham/README.md](ham/README.md)) |
 | Important documents (encrypted) | Your Google Drive, folders in `gdrive/scripts/folders.txt` | `gdrive/scripts/sync_gdrive.py` (see [gdrive/README.md](gdrive/README.md)) |

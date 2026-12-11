@@ -1,0 +1,18 @@
+# Ham radio documents to keep on the prepper drive (under ham/).
+#
+# Format:  DEST  URL  [browser]
+#   DEST     path under ham/ on the drive (no spaces)
+#   URL      where it comes from
+#   browser  the site blocks scripts: download it in a browser and save it as DEST.
+#            update_ham.py lists these while they're missing.
+# Files already on the drive are skipped. Delete one to fetch it again.
+
+# ---- Radio manuals ------------------------------------------------------------------------
+radios/baofeng-bf-f8hp-pro/BF-F8HP-PRO-manual.pdf   https://baofengtech.com/wp-content/uploads/2024/09/manual_BF-F8HPPRO.pdf
+# No official PDF online for the UV-K6 either. It shares hardware with the UV-K5/K5(8).
+radios/quansheng-uv-k6/UV-K6-manual.pdf             https://manuals.plus/ae/1005006256734784   browser
+
+# ---- Reference ----------------------------------------------------------------------------
+reference/ARRL-US-band-chart.pdf                    https://www.arrl.org/files/file/Regulatory/Band%20Chart/Hambands4_Color_11x8_5.pdf
+reference/ARRL-band-chart-and-state-map.pdf         https://www.arrl.org/files/file/Regulatory/Band%20Chart/Hambands-WASmap_8_5x11_Web.pdf
+reference/Technician-question-pool-2026-2030.pdf    https://ncvec.org/downloads/2026-2030%20Technician%20Pool%20and%20Syllabus%20Public%20Release%20Feb%2019%202026.pdf

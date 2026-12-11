@@ -6,7 +6,7 @@ historic-building listings have been taken out.
 
 | File | What it is |
 |---|---|
-| `wikipedia_en_all_filtered_YYYY-MM.zim` | The filtered Wikipedia. Open it with Kiwix, or run the start script and go to http://localhost:8081/ |
+| `wikipedia_en_all_filtered_YYYY-MM.zim` | The filtered Wikipedia. Open it with Kiwix, or run the start script and go to http://localhost:47081/ |
 | `CONTENTS.txt` | SHA-256 of each `.zim`. To check the files: `cd wikipedia && shasum -a 256 -c CONTENTS.txt` |
 | `FILTER-REPORT.txt` | Counts and sizes from the last filter run, and the most common topics among kept and dropped pages |
 | `FILTER-DROPPED.txt` | Every dropped title, and the line in the rules file that dropped it |
@@ -81,7 +81,7 @@ caffeinate -i python3 wikipedia/scripts/filter_wikipedia.py build 2>&1 | tee wik
 
 ### 4. Check it, then tidy up
 
-1. Open the new file in Kiwix, or browse it at http://localhost:8081/. Search for a few things you care about.
+1. Open the new file in Kiwix, or browse it at http://localhost:47081/. Search for a few things you care about.
 2. Record its checksum: `shasum -a 256 wikipedia/wikipedia_en_all_filtered_<date>.zim`, and add it to
    `CONTENTS.txt` in the same `hash  filename` format. Running the downloader again also rewrites
    CONTENTS.txt, but it only keeps checksums it already knows.

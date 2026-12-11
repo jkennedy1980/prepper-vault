@@ -47,14 +47,14 @@ Both downloads are safe to re-run: `download-osm.sh` resumes partial downloads, 
 ## Use (offline)
 
 On any computer, with nothing installed: run the start script in `../tools/`, then open
-`http://localhost:8080/maps/viewer/`. See `../APPLICATIONS.md`. For this to work,
+`http://localhost:47080/maps/viewer/`. See `../APPLICATIONS.md`. For this to work,
 the tiles must be in `maps/data/tiles/` on the drive.
 
 If Python 3 is available, `serve.py` works too:
 
 ```bash
 python3 serve.py --data /Volumes/YourDrive/maps-data
-# open http://localhost:8080
+# open http://localhost:47080
 ```
 
 - **Click** the map to drop a pin and show its lat/lon. Click the coordinates to copy them.

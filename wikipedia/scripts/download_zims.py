@@ -189,7 +189,7 @@ def write_contents(dest_dir, checksums):
                 old[m.group(2)] = m.group(1)
     old.update(checksums)
     lines = [f"# Kiwix .zim files in this folder. Updated {time.strftime('%Y-%m-%d %H:%M')}.",
-             "# Open them with Kiwix, or run the start script and browse to http://localhost:8081/",
+             "# Open them with Kiwix, or run the start script and browse to http://localhost:47081/",
              "# Check them with:  shasum -a 256 -c CONTENTS.txt   (it warns about these # lines; that's fine)",
              "#"]
     lines += [f"#   {gb(z.stat().st_size):>9}  {z.name}" for z in zims]
