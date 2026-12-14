@@ -25,10 +25,10 @@ if ($ans -eq 'c') {
   Read-Host 'Press Enter to close'; exit 0
 }
 
-$p = Start-Process -FilePath $rclone -ArgumentList 'serve','http',':crypt:','--addr','127.0.0.1:8082','--read-only' -NoNewWindow -PassThru
+$p = Start-Process -FilePath $rclone -ArgumentList 'serve','http',':crypt:','--addr','127.0.0.1:47082','--read-only' -NoNewWindow -PassThru
 Start-Sleep -Seconds 2
-Start-Process 'http://127.0.0.1:8082/'
+Start-Process 'http://127.0.0.1:47082/'
 Write-Host ''
-Write-Host 'Documents: http://127.0.0.1:8082/   (older versions are under .old\)'
+Write-Host 'Documents: http://127.0.0.1:47082/   (older versions are under .old\)'
 Write-Host 'Leave this window open. Close it to stop.'
 try { Wait-Process -Id $p.Id } finally { Stop-Process -Id $p.Id -ErrorAction SilentlyContinue }

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Opens the encrypted Google Drive backup in a web browser. Mac: double-click. Linux: ./open-documents.command
-# Asks for the backup password. Nothing decrypted is written to disk; it's shown at http://127.0.0.1:8082/
+# Asks for the backup password. Nothing decrypted is written to disk; it's shown at http://127.0.0.1:47082/
 # (only on this computer, not to the network). Close this window or press Ctrl+C to stop.
 #
 # To copy everything out decrypted (e.g. onto a new computer), answer "c" when asked.
@@ -34,12 +34,12 @@ if [[ "$ans" == c ]]; then
   read -r -p "Press Enter to close."; exit 0
 fi
 
-"$RCLONE" serve http :crypt: --addr 127.0.0.1:8082 --read-only &
+"$RCLONE" serve http :crypt: --addr 127.0.0.1:47082 --read-only &
 pid=$!
 trap 'kill $pid 2>/dev/null' EXIT INT TERM
 sleep 2
-if command -v open >/dev/null; then open http://127.0.0.1:8082/; else xdg-open http://127.0.0.1:8082/ 2>/dev/null; fi
+if command -v open >/dev/null; then open http://127.0.0.1:47082/; else xdg-open http://127.0.0.1:47082/ 2>/dev/null; fi
 echo
-echo "Documents: http://127.0.0.1:8082/   (older versions are under .old/)"
+echo "Documents: http://127.0.0.1:47082/   (older versions are under .old/)"
 echo "Leave this window open. Press Ctrl+C (or close it) to stop."
 wait $pid

@@ -18,7 +18,7 @@ can read them without the password.
 
 1. Double-click `open-documents.command` (Mac/Linux) or `open-documents.bat` (Windows).
 2. Type the backup password.
-3. Press Enter. The documents open in the browser at http://127.0.0.1:8082/. Click a file to open
+3. Press Enter. The documents open in the browser at http://127.0.0.1:47082/. Click a file to open
    or download it. Close the window when you're done.
 
 - **Copy everything out decrypted** (e.g. onto a new computer): type `c` instead of pressing
